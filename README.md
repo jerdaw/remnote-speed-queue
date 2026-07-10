@@ -70,14 +70,16 @@ for [adaptive learning](docs/phase4/adaptive-learning-design.md), the
 No Phase 4 runtime behavior is enabled yet. The recommended defaults are
 opt-in/session-local adaptive timing, three bundled tones with the current
 chime as default, and user-assignable RemNote commands with no hard-coded keys.
-Implementation also waits on deterministic lockfile/toolchain repair and an
-authoritative current RemNote packaging contract.
+The deterministic Node/npm install is repaired. Runtime implementation still
+waits on product approval, and RemNote command integration/final packaging
+still require an authoritative current SDK/toolchain contract.
 
 ## Development Setup
 
 ### Prerequisites
-- **Node.js** 18+
-- **npm** 8+
+- **Node.js** 22.13.1 recommended; supported families are 20.19+, 22.12+,
+  and 24+
+- **npm** 10+
 
 ### Installation
 ```bash

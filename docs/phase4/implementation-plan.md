@@ -1,23 +1,21 @@
 # Phase 4 Implementation Plan
 
-**Status:** Decision and toolchain gated
+**Status:** Product decision and official RemNote toolchain gated
 **Date:** 2026-07-10
 
 ## Gates
 
-Implementation starts only after approval of the consolidated
+Phase 4 runtime implementation starts only after approval of the consolidated
 [Phase 4 decision contract](decision-contract.md), which preserves the three
-separate design packets in this directory. It also requires a deterministic
-local install:
+separate design packets in this directory. The deterministic local install is
+now repaired:
 
-- current `npm ci` fails first because `@types/node@18` conflicts with the
-  Vitest 4.1.2 and Vite 8 peer ranges;
-- the compatible runtime intersection is Node 20.19+, 22.12+, or 24+, while
-  `.nvmrc`, README, and `@types/node` still declare Node 16/18;
-- lock regeneration is required; earlier repair work also found omitted
-  transitive `@emnapi/*` packages rather than a clean frozen install;
-- WSL returned `Wsl/Service/E_UNEXPECTED` twice during lock maintenance, so the
-  unverified toolchain edits were reverted rather than forced or committed;
+- `.nvmrc` targets installed Node 22.13.1 and the manifest declares the
+  Vitest/Vite-compatible Node families;
+- the lockfile includes the required optional/transitive packages and
+  `npm ci`, tests, TypeScript, and the legacy local build pass;
+- a narrow `underscore@1.13.8` override clears the production audit finding;
+- remaining audit findings are development-tooling only and are not force-fixed;
 - the official current RemNote packaging contract remains an external gate and
   must not be inferred from the legacy local `remnote-plugin validate` command.
 
@@ -25,14 +23,16 @@ local install:
 
 Detailed execution record: [toolchain-repair-plan.md](toolchain-repair-plan.md).
 
-1. Use the installed Node 22.13.1 runtime, declare
+1. [x] Use the installed Node 22.13.1 runtime, declare
    `^20.19.0 || ^22.12.0 || >=24.0.0`, and align `@types/node` to Node 22.
-2. Update `.nvmrc`, README, `package.json`, and regenerate `package-lock.json`.
-3. Prove `npm ci`, `npm test`, and `npm run check-types` from a clean worktree.
-4. Run the legacy local build only as legacy evidence; separately verify the
-   official RemNote packaging command when authoritative tooling becomes
+2. [x] Update `.nvmrc`, README, `package.json`, and regenerate
+   `package-lock.json`.
+3. [x] Prove `npm ci`, `npm test`, and `npm run check-types` from a clean
+   worktree.
+4. [x] Run the legacy local build only as legacy evidence; separately verify
+   the official RemNote packaging command when authoritative tooling becomes
    available.
-5. Commit the toolchain repair separately.
+5. [x] Commit the toolchain repair separately.
 
 ## Batch 2: Pure Timing State
 

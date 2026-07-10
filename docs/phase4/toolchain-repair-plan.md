@@ -1,6 +1,6 @@
 # Phase 4 Deterministic Toolchain Repair Plan
 
-**Status:** Blocked before lockfile regeneration; no technical edits retained
+**Status:** Complete
 **Prepared:** 2026-07-10
 **Scope:** Local Node/npm determinism only
 
@@ -35,6 +35,10 @@ Resume only after a fresh WSL process succeeds reliably. Then apply the
 changes below and run the entire validation sequence once; do not use
 `--force`, `--legacy-peer-deps`, or repeated retries.
 
+The process channel later completed several independent commands reliably, so
+the documented resume condition was met. The repair then completed without
+force or legacy peer flags.
+
 ## Changes
 
 1. Set `.nvmrc` to the installed Node `22.13.1` reproducibility target.
@@ -60,3 +64,29 @@ changes below and run the entire validation sequence once; do not use
 Stop and document rather than force resolution if the compatible Node types
 require a broad TypeScript/bundler migration, tests or type-checking regress,
 or the lockfile changes unrelated direct dependency policy.
+
+## Completion Evidence
+
+| Check | Result |
+| --- | --- |
+| Runtime | Node 22.13.1, npm 10.9.2 |
+| Engine contract | `^20.19.0 || ^22.12.0 || >=24.0.0` |
+| Frozen install | `npm ci` passed; 609 packages installed |
+| Tests | 2 files, 9 tests passed |
+| TypeScript | `npm run check-types` passed |
+| Production audit | 0 vulnerabilities after an `underscore@1.13.8` root override |
+| Full audit | 29 development-tool findings remain; no broad/forced upgrade applied |
+| Legacy build | Passed; webpack reported three existing asset-size warnings |
+| Official packaging | Still unverified and external; legacy validation is not authoritative proof |
+| Lock review | Direct runtime specs unchanged; 35 packages added, 4 removed, and 27 versions corrected/resolved |
+
+A full `npm audit fix --dry-run` analysis was interrupted by another
+`Wsl/Service/E_UNEXPECTED`. It was read-only and produced no usable proposal.
+The remaining development-tool findings are therefore recorded rather than
+speculatively upgraded in this deterministic-install batch.
+
+The lock expansion is primarily missing optional platform bindings
+(`@emnapi/*` and `@esbuild/*`) plus regenerated transitive placements. The only
+root development-spec change is `@types/node`; the runtime-spec map is
+unchanged. Version changes include the expected current Vite esbuild line,
+transitive parser/config packages, Node types, and the patched Underscore.
