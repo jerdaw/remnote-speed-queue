@@ -6,10 +6,26 @@ Strategic goals and planned technical improvements for the RemNote Speed Queue p
 
 ## Phase 4: Adaptive Intelligence (Planned)
 
-- [ ] **Adaptive Learning**: Automatically adjust `Reading Speed` based on recent skip/answer ratios.
-- [ ] **Multi-Sound Library**: Allow choosing between different alarm tones.
-- [ ] **Hotkey Overrides**: Temporary speed adjustments via hotkeys during a session.
+Decision packets and the test-first implementation plan are ready under
+`docs/phase4/`. Remaining work is deliberately gated so product semantics are
+not invented in code:
+
+- [ ] **Approve Adaptive Learning**: choose the recommended opt-in,
+      session-local pacing coach or another option from
+      `docs/phase4/adaptive-learning-design.md`.
+- [ ] **Approve Multi-Sound Library**: choose the recommended bundled
+      `Chime / Bell / Soft Click` set or another option from
+      `docs/phase4/alarm-library-design.md`.
+- [ ] **Approve Hotkey Overrides**: choose the recommended user-assignable
+      RemNote commands with 10% session steps or another option from
+      `docs/phase4/hotkey-overrides-design.md`.
+- [ ] **Repair Deterministic Tooling**: align the Node/Vitest policy and
+      regenerate the incomplete lockfile after WSL is stable; prove `npm ci`,
+      tests, and typecheck from a clean worktree.
+- [ ] **Implement Approved Phase 4 Batches**: follow
+      `docs/phase4/implementation-plan.md`; keep official RemNote packaging and
+      native/manual validation as explicit external gates.
 
 ---
 
-*Last Updated: 2026-04-06*
+*Last Updated: 2026-07-10*
