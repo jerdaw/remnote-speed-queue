@@ -64,6 +64,7 @@ Phase 4 remains decision-gated. The repository now has separate design packets
 for [adaptive learning](docs/phase4/adaptive-learning-design.md), the
 [alarm library](docs/phase4/alarm-library-design.md), and
 [temporary hotkey overrides](docs/phase4/hotkey-overrides-design.md), plus a
+[single approval contract](docs/phase4/decision-contract.md) and a
 [test-first implementation plan](docs/phase4/implementation-plan.md).
 
 No Phase 4 runtime behavior is enabled yet. The recommended defaults are

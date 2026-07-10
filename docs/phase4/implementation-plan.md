@@ -5,13 +5,17 @@
 
 ## Gates
 
-Implementation starts only after the three design approvals in this directory.
-It also requires a deterministic local install:
+Implementation starts only after approval of the consolidated
+[Phase 4 decision contract](decision-contract.md), which preserves the three
+separate design packets in this directory. It also requires a deterministic
+local install:
 
-- current `npm ci` fails because the lockfile omits required `@emnapi/*`
-  packages;
-- lock regeneration then exposes the real policy mismatch: Vitest 4 requires
-  Node 20+ while `.nvmrc`, README, and `@types/node` still declare Node 16/18;
+- current `npm ci` fails first because `@types/node@18` conflicts with the
+  Vitest 4.1.2 and Vite 8 peer ranges;
+- the compatible runtime intersection is Node 20.19+, 22.12+, or 24+, while
+  `.nvmrc`, README, and `@types/node` still declare Node 16/18;
+- lock regeneration is required; earlier repair work also found omitted
+  transitive `@emnapi/*` packages rather than a clean frozen install;
 - WSL returned `Wsl/Service/E_UNEXPECTED` twice during lock maintenance, so the
   unverified toolchain edits were reverted rather than forced or committed;
 - the official current RemNote packaging contract remains an external gate and
@@ -19,8 +23,10 @@ It also requires a deterministic local install:
 
 ## Batch 1: Repair Deterministic Local Tooling
 
-1. Confirm a supported Node line for Vitest 4 (recommended: Node 22 runtime,
-   `engines.node >=20`, and compatible `@types/node`).
+Detailed execution record: [toolchain-repair-plan.md](toolchain-repair-plan.md).
+
+1. Use the installed Node 22.13.1 runtime, declare
+   `^20.19.0 || ^22.12.0 || >=24.0.0`, and align `@types/node` to Node 22.
 2. Update `.nvmrc`, README, `package.json`, and regenerate `package-lock.json`.
 3. Prove `npm ci`, `npm test`, and `npm run check-types` from a clean worktree.
 4. Run the legacy local build only as legacy evidence; separately verify the
