@@ -58,11 +58,28 @@ The plugin is built with a composition-of-hooks pattern to ensure high-frequency
 ### View Layer
 - **`bar.tsx`**: A lightweight widget (`QueueBelowTopBar`) using `requestAnimationFrame` to draw the progress bar at 60fps. It features a theme-aware color system (Bright Blue in Dark Mode, Deep Blue in Light Mode) with smooth 120ms CSS transitions for theme switches.
 
+## Phase 4 Planning
+
+Phase 4 remains decision-gated. The repository now has separate design packets
+for [adaptive learning](docs/phase4/adaptive-learning-design.md), the
+[alarm library](docs/phase4/alarm-library-design.md), and
+[temporary hotkey overrides](docs/phase4/hotkey-overrides-design.md), plus a
+[single approval contract](docs/phase4/decision-contract.md) and a
+[test-first implementation plan](docs/phase4/implementation-plan.md).
+
+No Phase 4 runtime behavior is enabled yet. The recommended defaults are
+opt-in/session-local adaptive timing, three bundled tones with the current
+chime as default, and user-assignable RemNote commands with no hard-coded keys.
+The deterministic Node/npm install is repaired. Runtime implementation still
+waits on product approval, and RemNote command integration/final packaging
+still require an authoritative current SDK/toolchain contract.
+
 ## Development Setup
 
 ### Prerequisites
-- **Node.js** 18+
-- **npm** 8+
+- **Node.js** 22.13.1 recommended; supported families are 20.19+, 22.12+,
+  and 24+
+- **npm** 10+
 
 ### Installation
 ```bash
